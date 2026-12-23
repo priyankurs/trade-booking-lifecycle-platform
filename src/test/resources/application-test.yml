@@ -1,0 +1,7 @@
+platform:
+  scheduling:
+    enabled: false
+  event-bus: in-process
+logging:
+  level:
+    io.github.priyankurs.tradeplatform: INFO

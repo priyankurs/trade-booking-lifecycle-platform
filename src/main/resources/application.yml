@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: trade-booking-lifecycle-platform
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/trade_platform}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jackson:
+    deserialization:
+      # exact decimals when payloads are read back as JSON trees (fixing outcomes, audit payloads)
+      use-big-decimal-for-floats: true
+    generator:
+      write-bigdecimal-as-plain: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+  threads:
+    virtual:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+platform:
+  # in-process (default): events are dispatched inside this JVM. kafka: published to and consumed from Kafka.
+  event-bus: ${EVENT_BUS:in-process}
+  outbox:
+    poll-interval-ms: 250
+  messaging:
+    max-attempts: 3
+  cashflow:
+    actualisation-lead-days: 2
+    actualisation-cron: "0 0 6 * * *"
+  confirmation:
+    max-retries: 5
+    retry-interval-ms: 60000
+  pretrade:
+    default-credit-limit: 50000000
+    max-notional:
+      USD: 25000000
+      USDT: 5000000
+    credit-limits:
+      "[CLIENT-SMALL]": 100000
+    restricted-products:
+      "[CLIENT-NO-STRUCTURED]": [FCN]
+  settlement:
+    ssi:
+      "[CLIENT-A]": "SSI/CLIENT-A/CUSTODY-01"
+      "[CLIENT-B]": "SSI/CLIENT-B/CUSTODY-07"
+      "[CLIENT-SMALL]": "SSI/CLIENT-SMALL/CUSTODY-02"
+      "[CLIENT-NO-STRUCTURED]": "SSI/CLIENT-NO-STRUCTURED/CUSTODY-03"

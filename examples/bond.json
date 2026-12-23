@@ -1,0 +1,21 @@
+{
+  "counterparty": "CLIENT-A",
+  "direction": "BUY",
+  "tradeDate": "2026-04-01",
+  "valueDate": "2026-04-01",
+  "currency": "USD",
+  "notional": 500000,
+  "externalReference": "OTC-20260401-0042",
+  "terms": {
+    "productType": "BOND",
+    "isin": "US46647PFK75",
+    "issuer": "JPMorgan Chase & Co",
+    "securityDescription": "JPM 5.193 02/05/2037 Corp",
+    "couponRate": 0.05193,
+    "couponFrequency": 2,
+    "bondMaturity": "2037-02-05",
+    "price": 99.83,
+    "consideration": 499149.63,
+    "settlementDate": "2026-04-05"
+  }
+}

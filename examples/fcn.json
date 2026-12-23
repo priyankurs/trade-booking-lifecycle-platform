@@ -1,0 +1,22 @@
+{
+  "counterparty": "CLIENT-B",
+  "direction": "BUY",
+  "tradeDate": "2026-04-12",
+  "valueDate": "2026-04-12",
+  "currency": "USDT",
+  "notional": 200000,
+  "terms": {
+    "productType": "FCN",
+    "basketType": "WORST_OF",
+    "couponRate": 0.15,
+    "dayCount": "ACT_365",
+    "koObservation": "MONTHLY",
+    "payoutFrequency": "AT_MATURITY",
+    "maturityDate": "2026-10-12",
+    "settlementCurrency": "USDT",
+    "underlyings": [
+      { "symbol": "BTC", "spot": 71000, "strike": 55000, "knockOut": 85000 },
+      { "symbol": "ETH", "spot": 2200, "strike": 1500, "knockOut": 2500 }
+    ]
+  }
+}
